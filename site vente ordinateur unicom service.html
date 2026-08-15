@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vente d'Ordinateurs - Unicom Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0A5BA8;
+            --accent-blue: #1E88E5;
+            --light-blue: #E3F2FD;
+            --text-dark: #1A1A1A;
+            --text-light: #666666;
+            --text-muted: #999999;
+            --border-light: #E5E5E5;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --success: #27AE60;
+            --warning: #F39C12;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-blue);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, #F8F9FA 0%, #E3F2FD 100%);
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        /* FILTERS & PRODUCTS */
+        .products-section {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .filters {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 24px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* PRODUCTS GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 24px rgba(10, 91, 168, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #E3F2FD, #F8F9FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .product-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: #FFE5E5;
+            color: #C00;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .product-badge.new {
+            background: #E3F2FD;
+            color: var(--primary-blue);
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .product-specs {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .product-price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .product-rating {
+            font-size: 12px;
+            color: #FFB800;
+            margin-bottom: 12px;
+        }
+
+        .product-button {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .product-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10, 91, 168, 0.3);
+        }
+
+        .product-button.active {
+            background: var(--success);
+        }
+
+        /* CART MODAL */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: flex-end;
+        }
+
+        .cart-modal.open {
+            display: flex;
+        }
+
+        .cart-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: -2px 0 16px rgba(0, 0, 0, 0.15);
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #E74C3C;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border-light);
+            padding: 24px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 16px;
+        }
+
+        .cart-checkout {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10, 91, 168, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--text-light);
+        }
+
+        .empty-cart-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .products-section {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                padding: 40px 0;
+                margin-bottom: 40px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0s; }
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        .product-card:nth-child(5) { animation-delay: 0.4s; }
+        .product-card:nth-child(6) { animation-delay: 0.5s; }
+        .product-card:nth-child(n+7) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="unicom-service.html" class="logo">
+                    <img src="logo Unicom.JPG"
+         alt="Un tableau"
+         width="100"
+         height="100"
+         title="Unicom Services"><br>
+                    Unicom Services
+                </a>
+                <ul class="nav-links">
+                    <li><a href="unicom-service.html#services">Services</a></li>
+                    <li><a href="ordinateurs.html">Ordinateurs</a></li>
+                    <li><a href="unicom-service.html#about">À propos</a></li>
+                    <li><a href="unicom-service.html#contact">Contact</a></li>
+                </ul>
+                <div class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Vente d'Ordinateurs</h1>
+            <p>Découvrez notre large sélection d'ordinateurs de qualité au meilleur prix</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="products-section">
+            <!-- FILTERS -->
+            <div class="filters">
+                <div class="filter-group">
+                    <div class="filter-title">Type d'Ordinateur</div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="radio" id="all" name="type" value="all" checked onchange="filterProducts()">
+                            <label for="all">Tous</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="laptop" name="type" value="laptop" onchange="filterProducts()">
+                            <label for="laptop">Ordinateurs portables</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="desktop" name="type" value="desktop" onchange="filterProducts()">
+                            <label for="desktop">Ordinateurs de bureau</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" id="server" name="type" value="server" onchange="filterProducts()">
+                            <label for="server">Serveurs</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Gamme de Prix</div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="price1" value="0-300000" onchange="filterProducts()">
+                            <label for="price1">Moins de 300 000 FCFA</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price2" value="300000-600000" onchange="filterProducts()">
+                            <label for="price2">300K - 600K FCFA</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price3" value="600000-1000000" onchange="filterProducts()">
+                            <label for="price3">600K - 1M FCFA</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price4" value="1000000+" onchange="filterProducts()">
+                            <label for="price4">Plus de 1M FCFA</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Marque</div>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="hp" value="HP" onchange="filterProducts()">
+                            <label for="hp">HP</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="dell" value="Dell" onchange="filterProducts()">
+                            <label for="dell">Dell</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="lenovo" value="Lenovo" onchange="filterProducts()">
+                            <label for="lenovo">Lenovo</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="asus" value="Asus" onchange="filterProducts()">
+                            <label for="asus">Asus</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS GRID -->
+            <div>
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mon Panier</h2>
+                <button class="cart-close" onclick="toggleCart()">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <p>Votre panier est vide</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">0 FCFA</span>
+                </div>
+                <button class="cart-checkout" onclick="checkout()">Valider la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PRODUCTS DATA
+        const products = [
+            {
+                id: 1,
+                name: "HP Pavilion 15",
+                type: "laptop",
+                brand: "HP",
+                price: 250000,
+                oldPrice: 300000,
+                rating: 4.5,
+                specs: "Intel i5 • 8GB RAM • 256GB SSD",
+                badge: "Promo",
+                icon: "💻"
+            },
+            {
+                id: 2,
+                name: "Dell Inspiron 14",
+                type: "laptop",
+                brand: "Dell",
+                price: 320000,
+                oldPrice: null,
+                rating: 4.7,
+                specs: "AMD Ryzen 5 • 8GB RAM • 512GB SSD",
+                badge: "Nouveau",
+                icon: "💻"
+            },
+            {
+                id: 3,
+                name: "Lenovo ThinkPad E14",
+                type: "laptop",
+                brand: "Lenovo",
+                price: 450000,
+                oldPrice: 520000,
+                rating: 4.6,
+                specs: "Intel i7 • 16GB RAM • 512GB SSD",
+                badge: "Promo",
+                icon: "💻"
+            },
+            {
+                id: 4,
+                name: "Asus VivoBook 15",
+                type: "laptop",
+                brand: "Asus",
+                price: 280000,
+                oldPrice: null,
+                rating: 4.4,
+                specs: "AMD Ryzen 7 • 8GB RAM • 256GB SSD",
+                badge: null,
+                icon: "💻"
+            },
+            {
+                id: 5,
+                name: "HP Desktop Elite",
+                type: "desktop",
+                brand: "HP",
+                price: 580000,
+                oldPrice: 650000,
+                rating: 4.8,
+                specs: "Intel i7 • 16GB RAM • 512GB SSD",
+                badge: "Promo",
+                icon: "🖥️"
+            },
+            {
+                id: 6,
+                name: "Dell Optiplex 3080",
+                type: "desktop",
+                brand: "Dell",
+                price: 420000,
+                oldPrice: null,
+                rating: 4.5,
+                specs: "Intel i5 • 8GB RAM • 256GB SSD",
+                badge: null,
+                icon: "🖥️"
+            },
+            {
+                id: 7,
+                name: "Lenovo ThinkCentre M70",
+                type: "desktop",
+                brand: "Lenovo",
+                price: 520000,
+                oldPrice: 600000,
+                rating: 4.7,
+                specs: "Intel i7 • 16GB RAM • 512GB SSD",
+                badge: "Promo",
+                icon: "🖥️"
+            },
+            {
+                id: 8,
+                name: "Asus VivoPC",
+                type: "desktop",
+                brand: "Asus",
+                price: 350000,
+                oldPrice: null,
+                rating: 4.3,
+                specs: "AMD Ryzen 5 • 8GB RAM • 256GB SSD",
+                badge: "Nouveau",
+                icon: "🖥️"
+            },
+            {
+                id: 9,
+                name: "HP ProLiant DL380",
+                type: "server",
+                brand: "HP",
+                price: 1500000,
+                oldPrice: null,
+                rating: 4.9,
+                specs: "2x Intel Xeon • 64GB RAM • RAID",
+                badge: null,
+                icon: "🗄️"
+            },
+            {
+                id: 10,
+                name: "Dell PowerEdge R650",
+                type: "server",
+                brand: "Dell",
+                price: 1800000,
+                oldPrice: 2000000,
+                rating: 4.8,
+                specs: "2x Intel Xeon • 128GB RAM • SSD",
+                badge: "Promo",
+                icon: "🗄️"
+            },
+            {
+                id: 11,
+                name: "Lenovo ThinkSystem SR650",
+                type: "server",
+                brand: "Lenovo",
+                price: 1600000,
+                oldPrice: null,
+                rating: 4.7,
+                specs: "2x Intel Xeon • 96GB RAM • SSD",
+                badge: "Nouveau",
+                icon: "🗄️"
+            },
+            {
+                id: 12,
+                name: "Asus Server RS500",
+                type: "server",
+                brand: "Asus",
+                price: 1400000,
+                oldPrice: 1600000,
+                rating: 4.6,
+                specs: "2x Intel Xeon • 64GB RAM • RAID",
+                badge: "Promo",
+                icon: "🗄️"
+            }
+        ];
+
+        let cart = [];
+
+        // RENDER PRODUCTS
+        function renderProducts(productsToShow) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsToShow.map(product => `
+                <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-image">${product.icon}</div>
+                    <div class="product-content">
+                        ${product.badge ? `<span class="product-badge ${product.badge.toLowerCase()}">${product.badge}</span>` : ''}
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-specs">${product.specs}</p>
+                        <div class="product-price">
+                            ${product.oldPrice ? `<span class="product-price-old">${product.oldPrice.toLocaleString('fr-FR')} FCFA</span>` : ''}
+                            ${product.price.toLocaleString('fr-FR')} FCFA
+                        </div>
+                        <div class="product-rating">⭐ ${product.rating}/5</div>
+                        <button class="product-button" onclick="addToCart(${product.id})">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // FILTER PRODUCTS
+        function filterProducts() {
+            const typeFilter = document.querySelector('input[name="type"]:checked').value;
+            let filtered = products;
+
+            if (typeFilter !== 'all') {
+                filtered = filtered.filter(p => p.type === typeFilter);
+            }
+
+            renderProducts(filtered);
+        }
+
+        // CART MANAGEMENT
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            toggleCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const cartItemsDiv = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Votre panier est vide</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartItemsDiv.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.icon}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${(item.price * item.quantity).toLocaleString('fr-FR')} FCFA</div>
+                        <small>Quantité: ${item.quantity}</small>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})">×</button>
+                </div>
+            `).join('');
+
+            document.getElementById('cartTotal').textContent = total.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = `Bonjour, je souhaite commander ${cart.length} article(s) pour un montant total de ${total.toLocaleString('fr-FR')} FCFA.`;
+            
+            window.location.href = `https://wa.me/221770435055?text=${encodeURIComponent(message)}`;
+        }
+
+        // INITIAL RENDER
+        renderProducts(products);
+    </script>
+</body>
+</html>
